@@ -2,48 +2,45 @@ name: php-notes
 
 services:
   app:
-    build:
-      context: .
-      target: runtime
-    image: php-notes-app:latest
-    restart: unless-stopped
+    build: .
     ports:
-      - "${APP_PORT:-8080}:80"
-    # Bewusst kein env_file: Die App bekommt nur, was sie braucht (nicht das Root-Passwort).
+      - "8080:80"
     environment:
-      APP_ENV: ${APP_ENV:-production}
-      APP_TIMEZONE: ${APP_TIMEZONE:-Europe/Berlin}
+      APP_ENV: development
       DB_HOST: ${DB_HOST:-db}
       DB_NAME: ${DB_NAME:-notes}
       DB_USER: ${DB_USER:-notes_user}
-      DB_PASS: ${DB_PASS:-notes_password}
+      DB_PASS: ${DB_PASS:-change-password}
+    # Code live einbinden, damit Änderungen ohne neuen Build sichtbar sind
+    volumes:
+      - ./public:/var/www/html/public
+      - ./src:/var/www/html/src
+      - ./templates:/var/www/html/templates
+      - ./tests:/var/www/html/tests
     depends_on:
       db:
         condition: service_healthy
-    security_opt:
-      - no-new-privileges:true
 
   db:
     image: mariadb:11.4
-    restart: unless-stopped
     environment:
-      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-root_notes_password}
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-change-me-too}
       MARIADB_DATABASE: ${DB_NAME:-notes}
-      MARIADB_USER: ${DB_USER:-notes}
-      MARIADB_PASSWORD: ${DB_PASS:-notes_password}
-      MARIADB_AUTO_UPGRADE: "1"
+      MARIADB_USER: ${DB_USER:-notes_user}
+      MARIADB_PASSWORD: ${DB_PASS:-change-password}
     volumes:
       - db_data:/var/lib/mysql
-      # Wird nur beim allerersten Start (leeres Volume) ausgeführt.
-      - ./database/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      # Wird nur beim allerersten Start ausgeführt und legt die Tabellen an
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/schema.sql
+    # Zum Ansehen der Daten, z. B. mit DBeaver (Port 3307)
+    ports:
+      - "127.0.0.1:3307:3306"
     healthcheck:
       test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
       interval: 10s
       timeout: 5s
-      retries: 10
-      start_period: 20s
-    security_opt:
-      - no-new-privileges:true
+      retries: 12
+      start_period: 60s
 
 volumes:
   db_data:

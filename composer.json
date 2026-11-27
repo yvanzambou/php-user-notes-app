@@ -1,12 +1,8 @@
 {
   "name": "yvanzambou/php-user-notes-app",
   "description": "Notizen-App mit Registrierung, Login und persönlicher Notizverwaltung.",
-  "type": "project",
-  "license": "proprietary",
   "require": {
-    "php": ">=8.3",
-    "ext-mbstring": "*",
-    "ext-pdo": "*"
+    "php": ">=8.3"
   },
   "require-dev": {
     "phpunit/phpunit": "^11.5"
@@ -18,12 +14,10 @@
   "autoload-dev": {
     "psr-4": { "Tests\\": "tests/" }
   },
-  "config": {
-    "sort-packages": true,
-    "optimize-autoloader": true
-  },
   "scripts": {
-    "test": "phpunit",
-    "lint": "find src public templates tests -name '*.php' -print0 | xargs -0 -n1 php -l"
+    "test": "phpunit"
+  },
+  "config": {
+    "platform": { "php": "8.3.0" }
   }
 }
