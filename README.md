@@ -3,7 +3,7 @@
 ![PHP](https://img.shields.io/badge/PHP-8.3-777BB4?logo=php&logoColor=white)
 ![MariaDB](https://img.shields.io/badge/MariaDB-11.4-003545?logo=mariadb&logoColor=white)
 ![Apache](https://img.shields.io/badge/Apache-2.4-D22128?logo=apache&logoColor=white)
-![PHPUnit](https://img.shields.io/badge/PHPUnit-11-366488?logo=php&logoColor=white)
+![PHPUnit](https://img.shields.io/badge/PHPUnit-11-366488)
 ![Docker Compose](https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white)
 ![CI](https://github.com/yvanzambou/php-user-notes-app/actions/workflows/ci.yml/badge.svg)
 
